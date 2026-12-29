@@ -1,0 +1,49 @@
+{
+  "project": "confession-web",
+  "version": "2.0.0",
+  "theme": "pastel-pink-sky-cream",
+  "tasks": [
+    {
+      "id": "T1",
+      "owner": "pm",
+      "title": "Revise PRD scope per Gate 1",
+      "status": "completed",
+      "artifact": "PRD.md"
+    },
+    {
+      "id": "T2",
+      "owner": "architect",
+      "title": "Update ARCHITECTURE.md and schema.sql with REST API contract and SQLite persistence",
+      "status": "completed",
+      "artifact": "ARCHITECTURE.md"
+    },
+    {
+      "id": "T3",
+      "owner": "frontend",
+      "title": "Build refined pastel UI with ribbon envelope, bunny illustration, dodging maybe button, and Web Audio melody",
+      "status": "completed",
+      "artifact": "frontend/index.html"
+    },
+    {
+      "id": "T4",
+      "owner": "backend",
+      "title": "Build Python REST API + SQLite store with parameterized SQL, validation, and CSP/security headers",
+      "status": "completed",
+      "artifact": "backend/app.py"
+    },
+    {
+      "id": "T5",
+      "owner": "qa",
+      "title": "Complete QA Round 2 verification (API, binary asset, JS syntax, security scan)",
+      "status": "completed",
+      "artifact": "QA_REPORT.md"
+    },
+    {
+      "id": "T6",
+      "owner": "devops",
+      "title": "Create Dockerfile, .gitignore, HANDOVER.md, and final smoke check",
+      "status": "completed",
+      "artifact": "HANDOVER.md"
+    }
+  ]
+}

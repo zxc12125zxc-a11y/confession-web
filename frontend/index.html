@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ซองจดหมายพาสเทลบอกความรู้สึกดีๆ พร้อมกระต่ายน้อยถือจดหมาย เพลงบรรเลงเบาๆ และปุ่มคำตอบสุดน่ารัก" />
+  <title>มีจดหมายจากกระต่ายน้อยถึงเธอ — เว็บบอกชอบ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true">
+    <svg class="cloud cloud-left" viewBox="0 0 220 90" fill="none">
+      <path d="M40 78H182C200 78 214 66 214 50C214 35 202 24 187 24C183 11 171 2 156 2C143 2 132 9 127 20C121 15 113 12 104 12C86 12 72 25 70 42C52 43 38 56 38 72C38 74 39 76 40 78Z" fill="white" fill-opacity="0.78" />
+    </svg>
+    <svg class="cloud cloud-right" viewBox="0 0 200 84" fill="none">
+      <path d="M24 72H172C187 72 198 61 198 48C198 35 188 25 175 24C171 10 158 0 142 0C126 0 113 10 109 24C104 20 97 18 89 18C72 18 58 31 57 47C39 48 24 58 24 72Z" fill="white" fill-opacity="0.72" />
+    </svg>
+  </div>
+
+  <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <button id="music-toggle" class="music-btn" type="button" aria-pressed="false" aria-label="เปิดหรือปิดเพลงบรรเลงเบาๆ">
+      <span class="music-icon" aria-hidden="true">♪</span>
+      <span id="music-label">เปิดเพลงเบาๆ</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- Scene 1: Closed Pastel Envelope -->
+    <section id="envelope-scene" class="scene envelope-scene" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">พิเศษสำหรับวันนี้</p>
+        <h1 id="intro-title" class="main-title">มีจดหมายน้อยๆ ส่งมาถึง<span id="intro-recipient">คนพิเศษของเรา</span></h1>
+        <p class="subtitle">แตะที่ตราหัวใจบนซองจดหมายเพื่อเปิดอ่านได้เลยนะ</p>
+      </div>
+
+      <button id="open-envelope-btn" class="envelope-wrapper" type="button" aria-label="เปิดซองจดหมายบอกชอบ">
+        <span class="envelope-shadow" aria-hidden="true"></span>
+        <span class="envelope" id="envelope">
+          <span class="envelope-back"></span>
+          <span class="envelope-ribbon" aria-hidden="true"></span>
+          <span class="letter-peek">
+            <span class="peek-line peek-short"></span>
+            <span class="peek-line"></span>
+            <span class="peek-line peek-mid"></span>
+          </span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M16 27.5C15.2 27.5 4.5 20.6 4.5 11.9C4.5 8.2 7.3 5.5 10.7 5.5C12.9 5.5 14.9 6.6 16 8.4C17.1 6.6 19.1 5.5 21.3 5.5C24.7 5.5 27.5 8.2 27.5 11.9C27.5 20.6 16.8 27.5 16 27.5Z" fill="#fff7f9" />
+            </svg>
+          </span>
+        </span>
+      </button>
+
+      <button id="open-cta-btn" class="btn btn-primary" type="button">เปิดซองจดหมาย</button>
+    </section>
+
+    <!-- Scene 2: Open Letter & Playful Dodging Prompt -->
+    <section id="letter-scene" class="scene letter-scene is-hidden" aria-live="polite">
+      <article class="letter-card">
+        <div class="letter-inner-frame">
+          <figure class="illustration-wrap">
+            <img
+              src="./assets/bunny_letter.jpg"
+              alt="ภาพประกอบสีน้ำกระต่ายน้อยถือซองจดหมายสีชมพูท่ามกลางดอกเดซี่และเมฆสีฟ้าอ่อน"
+              class="card-illustration"
+            />
+          </figure>
+
+          <p class="salutation">ถึง <span id="card-recipient">คนพิเศษของเรา</span></p>
+          <h2 id="card-headline" class="letter-headline">ขอฝากหัวใจดวงเล็กๆ ไว้กับเธอได้ไหม</h2>
+          <p id="card-message" class="letter-body">กำลังเปิดอ่านข้อความ...</p>
+          <p class="signature">จาก <span id="card-sender">คนที่ยิ้มได้ทุกครั้งที่คุยกับเธอ</span></p>
+
+          <div id="answer-panel" class="answer-panel">
+            <p id="playful-hint" class="playful-hint">แล้วเธอรู้สึกยังไงกับเราบ้างเหรอ?</p>
+
+            <label class="note-field" for="reply-note">
+              <span>ฝากข้อความสั้นๆ กลับไปได้นะ (ไม่บังคับ)</span>
+              <textarea
+                id="reply-note"
+                rows="2"
+                maxlength="280"
+                placeholder="พิมพ์คำน่ารักๆ ไว้ตรงนี้ได้เลย..."
+              ></textarea>
+            </label>
+
+            <div class="dodge-arena" id="dodge-arena">
+              <button id="btn-yes" class="btn btn-primary" type="button">ชอบเหมือนกัน</button>
+              <button id="btn-maybe" class="btn btn-soft dodge-btn" type="button">ขอคิดดูก่อนนะ</button>
+            </div>
+            <p id="form-error" class="form-error is-hidden" role="alert"></p>
+          </div>
+
+          <div id="result-panel" class="result-panel is-hidden">
+            <div id="result-badge" class="result-badge">บันทึกคำตอบแล้ว</div>
+            <h3 id="result-title" class="result-title"></h3>
+            <p id="result-desc" class="result-desc"></p>
+            <div class="result-actions">
+              <button id="copy-reply-btn" class="btn btn-primary" type="button">คัดลอกข้อความตอบกลับ</button>
+              <button id="replay-btn" class="btn btn-soft" type="button">อ่านจดหมายอีกครั้ง</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside id="history-card" class="history-card is-hidden" aria-label="คำตอบล่าสุดที่บันทึกไว้">
+        <div class="history-header">
+          <span>คำตอบล่าสุดที่บันทึกไว้</span>
+          <span id="history-count" class="history-count"></span>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
