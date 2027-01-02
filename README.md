@@ -8,7 +8,10 @@
   - ภาพประกอบสีน้ำกระต่ายน้อยถือจดหมาย (`frontend/assets/bunny_letter.jpg`)
   - เพลงบรรเลงเบาๆ ด้วย Web Audio API (เปิด-ปิดได้)
   - ปุ่ม **"ชอบเหมือนกัน"** และปุ่ม **"ขอคิดดูก่อนนะ"** ที่กระโดดหนีอย่างสุภาพ 4 ครั้งก่อนหยุดให้กดจริง
-  - รองรับทั้งโหมด **Static (GitHub Pages + `localStorage` + ปุ่มคัดลอกคำตอบ)** และโหมด **Full-Stack (Python 3.12 + SQLite)**
+  - รองรับทั้งโหมด **Static (GitHub Pages + Google Sheets Collector)** และโหมด **Full-Stack (Python 3.12 + SQLite)**
+
+## ดูคำตอบที่คนอื่นเขียนมา (Google Sheets ฟรี)
+ดูขั้นตอนตั้งค่าใน [GOOGLE_SHEETS_SETUP.md](./GOOGLE_SHEETS_SETUP.md) (ใช้ไฟล์ [`apps-script/Code.gs`](./apps-script/Code.gs)) เพื่อรับคำตอบเข้า Google Sheet ส่วนตัวของคุณคนเดียวได้ทันที
 
 ## วิธีรันแบบ Full-Stack (Python + SQLite)
 

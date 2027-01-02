@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  // วาง Web app URL ของ Google Apps Script (ลงท้ายด้วย /exec) ตรงนี้ — ดูขั้นตอนใน GOOGLE_SHEETS_SETUP.md
+  const GOOGLE_SCRIPT_URL = '';
+
   const FALLBACK_CARD = {
     id: 'default',
     recipient_name: 'คนพิเศษของเรา',
@@ -336,6 +339,26 @@
     }
   }
 
+  function hasValidGoogleScriptUrl() {
+    return (
+      typeof GOOGLE_SCRIPT_URL === 'string' &&
+      GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')
+    );
+  }
+
+  async function sendToGoogleSheet(answer, replyNote) {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        card_id: activeCardId,
+        answer,
+        reply_note: replyNote,
+      }),
+    });
+  }
+
   async function submitAnswer(answer) {
     clearError();
     const replyNote = replyNoteInput.value.trim();
@@ -364,6 +387,9 @@
         }
         await refreshHistory();
       } else {
+        if (hasValidGoogleScriptUrl()) {
+          await sendToGoogleSheet(answer, replyNote);
+        }
         saveLocalReply(answer, replyNote);
       }
       showResult(answer, replyNote);
